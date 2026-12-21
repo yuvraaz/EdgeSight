@@ -1,0 +1,22 @@
+[Unit]
+Description=EdgeSight RTSP camera streaming service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=edgesight
+Group=edgesight
+WorkingDirectory=/opt/edgesight
+EnvironmentFile=-/opt/edgesight/.env
+EnvironmentFile=-/opt/edgesight/config/secrets.env
+ExecStart=/opt/edgesight/.venv/bin/edgesight
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

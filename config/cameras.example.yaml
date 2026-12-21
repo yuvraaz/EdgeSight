@@ -1,0 +1,11 @@
+cameras:
+  - id: camera_01
+    name: Tapo C200
+    enabled: true
+    stream_url_env: TAPO_C200_RTSP_URL
+    target_fps: 5
+  - id: camera_02
+    name: Tapo C100
+    enabled: true
+    stream_url_env: TAPO_C100_RTSP_URL
+    target_fps: 5
